@@ -1,0 +1,31 @@
+version: 1
+default: deny
+
+rules:
+  # Content and path patterns are checked before any allow rule.
+  - id: block-secret-files
+    tool: read_file
+    action: deny
+    when:
+      path:
+        - .env
+        - "**/.env"
+        - "**/.env.*"
+        - "**/.ssh/**"
+        - "**/id_rsa"
+        - "**/id_ed25519"
+
+  - id: allow-project-docs
+    tool: read_file
+    action: allow
+    when:
+      path: ["docs/**", "README.md"]
+
+  - id: allow-doc-search
+    tool: search_docs
+    action: allow
+
+  # Without an approval channel, 'ask' fails closed.
+  - id: approve-shell
+    tool: execute_shell
+    action: ask

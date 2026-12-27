@@ -1,0 +1,41 @@
+name: Bug report
+description: Report a reproducible non-security bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not use this form for a vulnerability. Follow SECURITY.md instead.
+        Remove credentials, operator keys, and sensitive audit data.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Include expected and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Configuration, MCP client/server versions, and commands.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MCP Permit version
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Python 3.12, Windows 11, mcp 2.4.1
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted diagnostics
+      description: Output from check, tests, stderr, or audit export.

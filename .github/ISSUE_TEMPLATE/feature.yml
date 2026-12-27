@@ -1,0 +1,39 @@
+name: Feature proposal
+description: Propose a focused improvement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What workflow or risk is not handled today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Show a command or configuration sketch if useful.
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Security and compatibility impact
+      description: Discuss fail-closed behavior, trust boundary, and breaking changes.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Policy
+        - Approval workflow
+        - Audit and export
+        - Secret protection
+        - MCP protocol compatibility
+        - CLI or packaging
+        - Documentation
+        - Other
+    validations:
+      required: true
