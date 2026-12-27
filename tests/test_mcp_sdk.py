@@ -5,7 +5,11 @@ import sys
 import pytest
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-from mcp.shared.exceptions import MCPError
+
+try:
+    from mcp.shared.exceptions import MCPError
+except ImportError:
+    from mcp.shared.exceptions import McpError as MCPError
 
 from mcppermit.audit import AuditLog
 
@@ -40,7 +44,8 @@ def test_official_mcp_sdk_round_trip_and_policy_error(tmp_path):
                 write_stream,
             ), ClientSession(read_stream, write_stream) as session:
                 server = await session.initialize()
-                assert server.server_info.name == "mcppermit-demo"
+                server_info = getattr(server, "server_info", None) or server.serverInfo
+                assert server_info.name == "mcppermit-demo"
                 tools = await session.list_tools()
                 assert {tool.name for tool in tools.tools} == {
                     "search_docs",
